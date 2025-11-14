@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { Navigate } from "react-router-dom";
 
 function Login({setLoggedIn}) {
    
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const Navigate = useNavigate();
     async function login (e){
         e.preventDefault();
         const user = {
@@ -17,6 +19,7 @@ function Login({setLoggedIn}) {
             const res = await axios.post("https://fullstackpro1-backend-2.onrender.com/login", user);
             toast.success(res.data.message);
             setLoggedIn(true);
+            Navigate ("/items");
         }
         catch(e){
             toast.error( e.response.data.message);
