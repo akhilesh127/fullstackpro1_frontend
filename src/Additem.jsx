@@ -14,7 +14,7 @@ const Additem = () => {
             price
         }
         try{
-       const res =await axios.post("https://fullstackpro1-backend.onrender.com/additem", item)
+       const res =await axios.post("https://fullstackpro1-backend-2.onrender.com/additem", item)
        console.log(res); 
        toast.success(res.data.message);
         setName("");

@@ -14,7 +14,7 @@ function Login({setLoggedIn}) {
             password
         }
         try{
-            const res = await axios.post("https://fullstackpro1-backend.onrender.com/login", user);
+            const res = await axios.post("https://fullstackpro1-backend-2.onrender.com/login", user);
             toast.success(res.data.message);
             setLoggedIn(true);
         }

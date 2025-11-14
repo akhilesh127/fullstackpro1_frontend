@@ -11,7 +11,7 @@ const Items = () => {
     }, [])
     const fetchData = async () => {
         try {
-            const data = await axios.get("https://fullstackpro1-backend.onrender.com/items")
+            const data = await axios.get("https://fullstackpro1-backend-2.onrender.com/items")
             setItems(data.data);
             
         }
@@ -22,7 +22,7 @@ const Items = () => {
     }
     const handlesaveEdit = async () => {
         try {
-            await axios.put(`https://fullstackpro1-backend.onrender.com/items/${edititem._id}`, edititem);
+            await axios.put(`https://fullstackpro1-backend-2.onrender.com/items/${edititem._id}`, edititem);
             fetchData();
               setEdititem(null);
               toast.success("Item updated successfully");
@@ -34,7 +34,7 @@ const Items = () => {
     }
     const handleDeleteItem= async(id)=>{
         try{
-            await axios.delete(`https://fullstackpro1-backend.onrender.com/items/${id}`)
+            await axios.delete(`https://fullstackpro1-backend-2.onrender.com/items/${id}`)
              fetchData();
                 toast.success("Item deleted successfully");
             
